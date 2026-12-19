@@ -6,6 +6,7 @@
 // All proprietary data sources (PFF, RAS) have been removed.
 
 import { fetchCareerStats, isCFBDAvailable } from './cfbdApi';
+import { LAST_SEASON, CAREER_SEASONS } from '../config/season';
 
 const API_BASE = process.env.REACT_APP_API_URL || '';
 
@@ -36,7 +37,7 @@ const fetchCareerFromBackend = async () => {
  * Pre-load college stats. Call once before attaching stats to players.
  * Safe to call multiple times — only fetches once.
  */
-export const preloadCFBDStats = async (_year = 2025) => {
+export const preloadCFBDStats = async (_year = LAST_SEASON) => {
   if (cfbdStatsMap) return cfbdStatsMap;
   if (cfbdLoadPromise) return cfbdLoadPromise;
 
@@ -44,7 +45,7 @@ export const preloadCFBDStats = async (_year = 2025) => {
     // Try direct CFBD first if a key is present in the frontend env.
     if (isCFBDAvailable()) {
       try {
-        const data = await fetchCareerStats([2022, 2023, 2024, 2025]);
+        const data = await fetchCareerStats(CAREER_SEASONS);
         if (data && Object.keys(data).length > 0) {
           cfbdStatsMap = data;
           console.info(`[CFBDTransformer] CFBD direct: ${Object.keys(data).length} players`);

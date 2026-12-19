@@ -1,7 +1,15 @@
 const pool = require('../db/pool');
+const { LAST_SEASON, CAREER_SEASONS } = require('../config/season');
+const { buildSeason, selectByNames } = require('./derivedMetrics');
 
 const CFBD_BASE = 'https://apinext.collegefootballdata.com';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+const COMPLETED_SEASON_TTL_MS = 30 * CACHE_TTL_MS; // finished seasons don't change
+
+// Seasons before the class's final one are complete, so they are cached far
+// longer. This keeps a full refresh well inside the free API tier.
+const ttlForSeason = (year) =>
+  Number(year) < LAST_SEASON ? COMPLETED_SEASON_TTL_MS : CACHE_TTL_MS;
 
 const getApiKey = () => process.env.CFBD_API_KEY || '';
 
@@ -44,7 +52,7 @@ const fetchSeasonStats = async (year, category) => {
 
   if (cached.rows.length > 0) {
     const { data_json, fetched_at } = cached.rows[0];
-    if (Date.now() - new Date(fetched_at).getTime() < CACHE_TTL_MS) {
+    if (Date.now() - new Date(fetched_at).getTime() < ttlForSeason(year)) {
       return typeof data_json === 'string' ? JSON.parse(data_json) : data_json;
     }
   }
@@ -132,7 +140,7 @@ const indexPPARows = (rows) => {
 /**
  * Fetch all stats for a given year, merge into unified lookup.
  */
-const fetchAllPlayerStats = async (year = 2025) => {
+const fetchAllPlayerStats = async (year = LAST_SEASON) => {
   const [passingRaw, rushingRaw, receivingRaw, ppaRaw] = await Promise.all([
     fetchSeasonStats(year, 'passing'),
     fetchSeasonStats(year, 'rushing'),
@@ -183,7 +191,7 @@ const fetchAllPlayerStats = async (year = 2025) => {
 /**
  * Fetch career stats across multiple seasons.
  */
-const fetchCareerStats = async (years = [2022, 2023, 2024, 2025]) => {
+const fetchCareerStats = async (years = CAREER_SEASONS) => {
   const cacheKey = `cfbd_career_${years.join('-')}`;
 
   const cached = await pool.query(
@@ -255,4 +263,66 @@ const fetchCareerStats = async (years = [2022, 2023, 2024, 2025]) => {
   return career;
 };
 
-module.exports = { fetchSleeperRookies: null, fetchCareerStats, fetchAllPlayerStats };
+
+/**
+ * Fetch and cache team season totals (one call covers every team).
+ */
+const fetchTeamSeasonStats = async (year) => {
+  const cacheKey = `cfbd_teamstats_${year}`;
+
+  const cached = await pool.query(
+    'SELECT data_json, fetched_at FROM player_cache WHERE cache_key = $1',
+    [cacheKey]
+  );
+
+  if (cached.rows.length > 0) {
+    const { data_json, fetched_at } = cached.rows[0];
+    if (Date.now() - new Date(fetched_at).getTime() < ttlForSeason(year)) {
+      return typeof data_json === 'string' ? JSON.parse(data_json) : data_json;
+    }
+  }
+
+  const data = await cfbdFetch('/stats/season', { year });
+
+  if (data) {
+    await pool.query(
+      `INSERT INTO player_cache (cache_key, data_json, source, fetched_at)
+       VALUES ($1, $2, 'cfbd', NOW())
+       ON CONFLICT (cache_key) DO UPDATE SET data_json = $2, fetched_at = NOW()`,
+      [cacheKey, JSON.stringify(data)]
+    );
+  }
+
+  return data;
+};
+
+/**
+ * Per-season lines with market-share metrics for the named players only.
+ * Returns { [normalizedName]: [seasonLine, ...] }, or null when the stats
+ * source is unavailable.
+ */
+const fetchSeasonProfiles = async (names, years = CAREER_SEASONS) => {
+  const perSeason = await Promise.all(
+    years.map(async (year) => {
+      const [passing, rushing, receiving, teamStats] = await Promise.all([
+        fetchSeasonStats(year, 'passing'),
+        fetchSeasonStats(year, 'rushing'),
+        fetchSeasonStats(year, 'receiving'),
+        fetchTeamSeasonStats(year).catch(() => null),
+      ]);
+      if (!passing && !rushing && !receiving) return [];
+      return buildSeason(year, { passing, rushing, receiving }, teamStats);
+    })
+  );
+
+  const lines = perSeason.flat();
+  if (lines.length === 0) return null;
+  return selectByNames(lines, names);
+};
+
+module.exports = {
+  fetchSleeperRookies: null,
+  fetchCareerStats,
+  fetchAllPlayerStats,
+  fetchSeasonProfiles,
+};

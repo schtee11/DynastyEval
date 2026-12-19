@@ -1,3 +1,4 @@
+import { LAST_SEASON, CAREER_SEASONS } from '../config/season';
 // College Football Data API client (what cfbfastR wraps under the hood).
 // Provides live player stats for passing, rushing, receiving, and PPA.
 //
@@ -189,7 +190,7 @@ const indexPPARows = (rows) => {
  * This makes 4 API calls total (passing + rushing + receiving + PPA),
  * regardless of how many players we have. Results are cached for 24h.
  */
-export const fetchAllPlayerStats = async (year = 2025) => {
+export const fetchAllPlayerStats = async (year = LAST_SEASON) => {
   return cachedFetch(`all-players-${year}`, async () => {
     // Fetch all categories in parallel
     const [passingRaw, rushingRaw, receivingRaw, ppaRaw] = await Promise.all([
@@ -261,7 +262,7 @@ export const fetchAllPlayerStats = async (year = 2025) => {
  * Reuses fetchAllPlayerStats per year (each individually cached).
  * Sums counting stats; recalculates rate stats from components.
  */
-export const fetchCareerStats = async (years = [2022, 2023, 2024, 2025]) => {
+export const fetchCareerStats = async (years = CAREER_SEASONS) => {
   return cachedFetch(`career-${years.join('-')}`, async () => {
     const yearResults = await Promise.all(years.map(y => fetchAllPlayerStats(y)));
     const validResults = yearResults.filter(r => r != null);

@@ -8,8 +8,8 @@ import { preloadCFBDStats } from './cfbdTransformer';
 import { getProspects, getProspectById as getRawProspectById } from './rookieProspects2026';
 import { getDraftPicks, getNameAliases } from './draftData';
 import { fetchEspnDraftPicks } from './espnDraftApi';
+import { DRAFT_YEAR, LAST_SEASON } from '../config/season';
 
-const DRAFT_YEAR = 2026;
 
 // Cache live data so we only fetch once per session
 let playersCache = null;
@@ -118,7 +118,7 @@ export const getPlayers = async (onUpdate) => {
 
   try {
     // Launch Sleeper + CFBD + ESPN in parallel
-    const cfbdPromise = preloadCFBDStats(2025).catch((err) => {
+    const cfbdPromise = preloadCFBDStats(LAST_SEASON).catch((err) => {
       console.warn('[DataService] CFBD preload failed:', err.message);
       return null;
     });

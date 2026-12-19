@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { DRAFT_YEAR } from '../config/season';
 
 const Footer = () => {
   const [activePage, setActivePage] = useState(null);
@@ -130,7 +131,7 @@ const Footer = () => {
             fontSize: 11,
             color: 'var(--text-tertiary)',
           }}>
-            2026 Class Scouting Tool
+            {DRAFT_YEAR} Class Scouting Tool
           </div>
           <div style={{ marginTop: 12, display: 'flex', gap: 12 }}>
             {['terms', 'privacy'].map(page => (

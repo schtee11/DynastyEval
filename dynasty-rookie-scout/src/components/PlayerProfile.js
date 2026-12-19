@@ -7,6 +7,7 @@ import { useTheme } from '../ThemeContext';
 import DraftBadge from './DraftBadge';
 import ValueDelta from './ValueDelta';
 import ProspectGlance from './ProspectGlance';
+import ProductionProfile from './ProductionProfile';
 
 // Perspective labels kept for UI compatibility (proprietary data source removed)
 const perspectiveLabels = {
@@ -595,6 +596,9 @@ const PlayerProfile = ({ player, allPlayers, studiedPlayers, toggleStudied, onBa
           </div>
         </div>
       </div>
+
+      {/* ═══ PRODUCTION PROFILE ═══ */}
+      <ProductionProfile player={player} allPlayers={allPlayers} />
 
       {/* ═══ FILM & VIDEO ═══ */}
       <div style={{
