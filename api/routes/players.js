@@ -3,6 +3,7 @@ const pool = require('../db/pool');
 const { fetchSleeperRookies } = require('../services/sleeperProxy');
 const { fetchCareerStats, fetchAllPlayerStats, fetchSeasonProfiles } = require('../services/cfbdProxy');
 const { seasonsFor, parseDraftYear } = require('../config/season');
+const { getBaseline } = require('../services/historicalBaseline');
 
 const router = express.Router();
 
@@ -45,6 +46,19 @@ router.get('/', async (req, res) => {
   } catch (err) {
     console.error('[Players] Fetch error:', err.message);
     res.status(500).json({ error: 'Failed to fetch player data' });
+  }
+});
+
+// GET /api/players/baseline — past drafted players' college production and
+// NFL outcomes. Answers 202 with { status: 'building' } while the first
+// build runs; clients should ask again shortly.
+router.get('/baseline', async (req, res) => {
+  try {
+    const result = await getBaseline();
+    res.status(result.status === 'ready' ? 200 : 202).json(result);
+  } catch (err) {
+    console.error('[Players] Baseline error:', err.message);
+    res.status(500).json({ error: 'Failed to load historical baseline' });
   }
 });
 

@@ -55,3 +55,10 @@ export const setClassYear = (year) => {
   }
   window.location.assign('/');
 };
+
+// Keep the browser tab title in step with the chosen class.
+try {
+  document.title = `Dynasty Rookie Scout — ${DRAFT_YEAR} NFL Draft Class`;
+} catch {
+  // no document (tests, server rendering): nothing to do
+}

@@ -364,36 +364,53 @@ const fetchCareerStats = async (years = CAREER_SEASONS) => {
  */
 const fetchSeasonProfiles = async (names, years = CAREER_SEASONS) => {
   const missing = {};
-  const perSeason = await Promise.all(
-    years.map(async (year) => {
-      const [passing, rushing, receiving] = await Promise.all([
-        fetchSeasonStats(year, 'passing'),
-        fetchSeasonStats(year, 'rushing'),
-        fetchSeasonStats(year, 'receiving'),
-      ]);
-      const absent = Object.entries({ passing, rushing, receiving })
-        .filter(([, rows]) => !rows)
-        .map(([category]) => category);
-      if (absent.length === 3) {
-        missing[year] = absent;
-        return [];
-      }
-      const lines = buildSeason(year, { passing, rushing, receiving }, null);
-      if (absent.length === 0) return lines;
-      missing[year] = absent;
-      return lines.map((line) => ({ ...line, derived: {}, incomplete: true }));
-    })
-  );
+  const profiles = {};
+  let anyLines = false;
 
-  const lines = perSeason.flat();
-  if (lines.length === 0) return null;
-  return { profiles: selectByNames(lines, names), missing };
+  const perSeason = await Promise.all(years.map((year) => fetchSeasonLines(year, names)));
+  perSeason.forEach((result, i) => {
+    if (result.missing.length > 0) missing[years[i]] = result.missing;
+    for (const [name, lines] of Object.entries(result.byName)) {
+      anyLines = true;
+      (profiles[name] = profiles[name] || []).push(...lines);
+    }
+    if (result.loaded) anyLines = true;
+  });
+
+  if (!anyLines) return null;
+  for (const lines of Object.values(profiles)) lines.sort((a, b) => a.season - b.season);
+  return { profiles, missing };
+};
+
+/**
+ * One season's derived lines for the named players.
+ * Returns { byName, missing, loaded }: `missing` lists stat categories that
+ * could not be loaded (their lines carry `incomplete: true` and no derived
+ * metrics); `loaded` is false when nothing at all came back.
+ */
+const fetchSeasonLines = async (year, names) => {
+  const [passing, rushing, receiving] = await Promise.all([
+    fetchSeasonStats(year, 'passing'),
+    fetchSeasonStats(year, 'rushing'),
+    fetchSeasonStats(year, 'receiving'),
+  ]);
+  const missing = Object.entries({ passing, rushing, receiving })
+    .filter(([, rows]) => !rows)
+    .map(([category]) => category);
+  if (missing.length === 3) return { byName: {}, missing, loaded: false };
+
+  let lines = buildSeason(year, { passing, rushing, receiving }, null);
+  if (missing.length > 0) {
+    lines = lines.map((line) => ({ ...line, derived: {}, incomplete: true }));
+  }
+  return { byName: selectByNames(lines, names), missing, loaded: true };
 };
 
 module.exports = {
   fetchCareerStats,
   fetchAllPlayerStats,
   fetchSeasonProfiles,
+  fetchSeasonLines,
   // Exposed for tests only.
   _internal: { cfbdFetch, MAX_CONCURRENT },
 };

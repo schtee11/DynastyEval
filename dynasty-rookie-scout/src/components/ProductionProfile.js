@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { loadProductionProfiles } from '../services/productionApi';
+import { loadBaseline } from '../services/baselineApi';
+import { compareToHistory, hitLabel } from '../utils/historicalComparison';
 import { computePercentile, getPercentileColor } from '../utils/helpers';
 import { DRAFT_YEAR, IS_PRE_DRAFT } from '../config/season';
 import {
@@ -100,6 +102,104 @@ const cell = {
   borderBottom: '1px solid var(--border-subtle)',
 };
 
+const subheading = {
+  fontFamily: "'Inter', sans-serif", fontWeight: 600, fontSize: 11,
+  color: 'var(--text-tertiary)', letterSpacing: 0.5, textTransform: 'uppercase',
+  margin: '20px 0 8px', paddingBottom: 4, borderBottom: '1px solid var(--border-primary)',
+};
+
+const line = {
+  fontFamily: "'Inter', sans-serif", fontSize: 13, color: 'var(--text-primary)', lineHeight: 1.6,
+};
+
+const ordinal = (n) => {
+  const s = ['th', 'st', 'nd', 'rd'];
+  const v = n % 100;
+  return `${n}${s[(v - 20) % 10] || s[v] || s[0]}`;
+};
+
+// How this prospect's peak season compares with past drafted players at his
+// position, and what those players went on to do in the NFL.
+const HistoricalComparison = ({ baseline, history, profile, position }) => {
+  if (baseline === 'loading') {
+    return (<><div style={subheading}>Historical comparison</div><div style={note}>Loading past draft classes…</div></>);
+  }
+  if (baseline === 'building') {
+    return (
+      <>
+        <div style={subheading}>Historical comparison</div>
+        <div style={note}>
+          The comparison with past draft classes is being prepared for the first time. Reopen this
+          page in a minute or two.
+        </div>
+      </>
+    );
+  }
+  if (baseline === 'error' || !history) return null;
+
+  const [firstClass, lastClass] = baseline.classes;
+  const stat = profile.headline.label;
+  const target = hitLabel(position);
+
+  return (
+    <>
+      <div style={subheading}>Historical comparison · drafted {position}s {firstClass}–{lastClass}</div>
+
+      <div style={line}>
+        Peak {stat} of <strong>{formatMetric(profile.peakHeadline.value, profile.headline.format)}</strong> is
+        the <strong>{ordinal(history.percentile)} percentile</strong> of {history.peers} past drafted {position}s.
+      </div>
+
+      <div style={line}>
+        Of the {history.similar.count} past players closest to him on that stat,{' '}
+        <strong>{history.similar.hitRate}%</strong> had a {target} season in their first three years.
+        All drafted {position}s: {history.baseHitRate}%.
+      </div>
+
+      {history.atOrAbove.count >= 5 && (
+        <div style={line}>
+          Players at or above his mark: {history.atOrAbove.hitRate}% ({history.atOrAbove.count} players).
+        </div>
+      )}
+
+      {history.breakoutAgePercentile != null && (
+        <div style={line}>
+          His breakout came earlier than {history.breakoutAgePercentile}% of past drafted {position}s who
+          broke out.
+        </div>
+      )}
+
+      <div style={{ ...note, margin: '10px 0 4px' }}>Closest past players on this stat</div>
+      <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+        <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 360 }}>
+          <tbody>
+            {history.closest.map((c) => (
+              <tr key={`${c.name}-${c.draftYear}`}>
+                <td style={{ ...cell, textAlign: 'left', color: 'var(--text-primary)', fontWeight: 600 }}>{c.name}</td>
+                <td style={{ ...cell, color: 'var(--text-secondary)' }}>{c.draftYear} · pick {c.pick}</td>
+                <td style={{ ...cell, color: 'var(--text-secondary)' }}>
+                  {formatMetric(c.value, profile.headline.format)}
+                </td>
+                <td style={{ ...cell, color: c.hit ? '#16a34a' : 'var(--text-tertiary)', fontWeight: c.hit ? 600 : 400 }}>
+                  {c.bestFinish != null ? `Best: ${position}${c.bestFinish}` : 'No NFL stats'}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div style={{ ...note, marginTop: 8 }}>
+        Past players are drafted {position}s only, whatever round they went in, so this does not account
+        for draft position, the strongest single predictor. NFL results use PPR scoring through the{' '}
+        {baseline.lastNflSeason} season. {baseline.matched} of {baseline.drafted} drafted players had
+        usable college stats.
+        {baseline.partial && ' Some seasons are still loading, so these numbers will firm up.'}
+      </div>
+    </>
+  );
+};
+
 const ProductionProfile = ({ player, allPlayers }) => {
   const [state, setState] = useState({ status: 'loading', available: false, profiles: null });
 
@@ -122,7 +222,24 @@ const ProductionProfile = ({ player, allPlayers }) => {
     };
   }, [allPlayers, player]);
 
+  // Historical baseline: 'loading' | 'building' | 'error' | the baseline object
+  const [baseline, setBaseline] = useState('loading');
+  useEffect(() => {
+    let cancelled = false;
+    loadBaseline()
+      .then((b) => { if (!cancelled) setBaseline(b || 'building'); })
+      .catch(() => { if (!cancelled) setBaseline('error'); });
+    return () => { cancelled = true; };
+  }, []);
+
   const profile = state.profiles ? state.profiles.get(player.id) : null;
+
+  const history = useMemo(
+    () => (baseline && typeof baseline === 'object' && profile
+      ? compareToHistory(profile, player.position, baseline.rows)
+      : null),
+    [baseline, profile, player.position]
+  );
 
   // Where this player's peak season sits among classmates at his position.
   const classPercentile = useMemo(() => {
@@ -256,6 +373,13 @@ const ProductionProfile = ({ player, allPlayers }) => {
                         {profile.ambiguousSeasons.length > 0 &&
               ` Skipped ${profile.ambiguousSeasons.join(', ')}: several players share this name.`}
           </div>
+
+          <HistoricalComparison
+            baseline={baseline}
+            history={history}
+            profile={profile}
+            position={player.position}
+          />
         </>
       )}
 
