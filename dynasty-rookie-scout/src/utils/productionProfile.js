@@ -118,8 +118,10 @@ export const headlineMetric = (position) => {
 export const dominatorKey = (position) =>
   position === 'RB' ? 'totalDominator' : position === 'QB' ? null : 'recDominator';
 
+// Seasons the server could not load in full have no derived metrics and
+// must not count toward breakout or peak values.
 const qualifies = (line, position) =>
-  position !== 'QB' || (line.passing?.att || 0) >= MIN_QB_ATTEMPTS;
+  !line.incomplete && (position !== 'QB' || (line.passing?.att || 0) >= MIN_QB_ATTEMPTS);
 
 /**
  * Summarize a prospect's selected lines.
@@ -163,7 +165,8 @@ export const summarizeProduction = (lines, { position, age, draftYear }) => {
     breakout,
     peakHeadline,
     peakDominator,
-    seasons: lines.map((l) => ({ ...l, age: seasonAge(l.season) })),
+    seasons: lines.map((l) => ({ ...l, derived: l.derived || {}, age: seasonAge(l.season) })),
+    hasIncompleteSeason: lines.some((l) => l.incomplete),
   };
 };
 

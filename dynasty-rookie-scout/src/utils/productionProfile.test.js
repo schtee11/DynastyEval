@@ -130,3 +130,20 @@ describe('buildProspectLinks', () => {
     expect(links[0].url).toContain('Texas%20A%26M');
   });
 });
+
+describe('incomplete seasons', () => {
+  it('are shown but never counted toward breakout or peaks', () => {
+    const lines = [
+      { season: 2024, team: 'State', receiving: { rec: 60, yds: 900, td: 8 }, derived: {}, incomplete: true },
+      {
+        season: 2025, team: 'State', receiving: { rec: 80, yds: 1200, td: 12 },
+        derived: { recDominator: 0.35, yptpa: 2.4 },
+      },
+    ];
+    const s = summarizeProduction(lines, { position: 'WR', age: 21, draftYear: 2026 });
+    expect(s.seasons).toHaveLength(2);
+    expect(s.hasIncompleteSeason).toBe(true);
+    expect(s.breakout.season).toBe(2025);
+    expect(s.peakHeadline.season).toBe(2025);
+  });
+});

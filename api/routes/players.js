@@ -53,12 +53,14 @@ router.post('/profiles', async (req, res) => {
       return res.status(400).json({ error: 'names must be a non-empty array of strings' });
     }
 
-    const profiles = await fetchSeasonProfiles(names);
+    const result = await fetchSeasonProfiles(names);
     res.json({
       draftYear: DRAFT_YEAR,
       seasons: CAREER_SEASONS,
-      available: profiles != null,
-      profiles: profiles || {},
+      available: result != null,
+      profiles: result ? result.profiles : {},
+      // { season: [categories that could not be loaded] }
+      missing: result ? result.missing : {},
     });
   } catch (err) {
     console.error('[Players] Profiles error:', err.message);

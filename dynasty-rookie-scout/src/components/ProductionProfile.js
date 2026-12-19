@@ -107,7 +107,11 @@ const ProductionProfile = ({ player, allPlayers }) => {
     const pool = allPlayers && allPlayers.length > 0 ? allPlayers : [player];
     loadProductionProfiles(pool)
       .then((res) => {
-        if (!cancelled) setState({ status: 'ready', available: res.available, profiles: res.profiles });
+        if (!cancelled) {
+          setState({
+            status: 'ready', available: res.available, profiles: res.profiles, missing: res.missing || {},
+          });
+        }
       })
       .catch(() => {
         if (!cancelled) setState({ status: 'error', available: false, profiles: null });
@@ -220,7 +224,7 @@ const ProductionProfile = ({ player, allPlayers }) => {
                       )}
                     </td>
                     <td style={{ ...cell, textAlign: 'left', color: line.otherTeam ? 'var(--text-tertiary)' : 'var(--text-secondary)' }}>
-                      {line.team}{line.otherTeam ? ' *' : ''}
+                      {line.team}{line.otherTeam ? ' *' : ''}{line.incomplete ? ' †' : ''}
                     </td>
                     {columns.map((c) => (
                       <td key={c.label} style={{ ...cell, color: 'var(--text-primary)' }}>{c.get(line)}</td>
@@ -238,7 +242,9 @@ const ProductionProfile = ({ player, allPlayers }) => {
               ` * Season at a different school than ${player.college}; matched by name, so confirm it is the same player.`}
             {profile.confidence === 'low' &&
               ` No season matched ${player.college}, so these lines may belong to a different player with the same name.`}
-            {profile.ambiguousSeasons.length > 0 &&
+            {profile.hasIncompleteSeason &&
+              ' † Some stats for this season could not be loaded, so its totals are partial and its shares are hidden. Reopen this page in a minute to retry.'}
+                        {profile.ambiguousSeasons.length > 0 &&
               ` Skipped ${profile.ambiguousSeasons.join(', ')}: several players share this name.`}
           </div>
         </>

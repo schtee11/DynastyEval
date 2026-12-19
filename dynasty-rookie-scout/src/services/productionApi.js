@@ -14,7 +14,8 @@ const classKey = (players) =>
     .join(',');
 
 /**
- * Returns { available, profiles: Map<playerId, profile> }.
+ * Returns { available, missing, profiles: Map<playerId, profile> }.
+ * `missing` maps a season to stat categories the server could not load.
  * `available` is false when the backend has no stats source configured.
  * Safe to call from many components: one request per class per session.
  */
@@ -30,10 +31,17 @@ export const loadProductionProfiles = (players) => {
     method: 'POST',
     body: JSON.stringify({ names }),
   })
-    .then((body) => ({
-      available: Boolean(body.available),
-      profiles: buildClassProfiles(players, body.profiles || {}, body.draftYear || DRAFT_YEAR),
-    }))
+    .then((body) => {
+      const missing = body.missing || {};
+      // The server could not load every stat category (usually a temporary
+      // rate limit). Don't keep this answer, so the next view retries.
+      if (Object.keys(missing).length > 0) cache = null;
+      return {
+        available: Boolean(body.available),
+        missing,
+        profiles: buildClassProfiles(players, body.profiles || {}, body.draftYear || DRAFT_YEAR),
+      };
+    })
     .catch((err) => {
       // Let the next mount retry instead of caching a failure.
       cache = null;
