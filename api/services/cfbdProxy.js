@@ -1,4 +1,6 @@
 const pool = require('../db/pool');
+const { LAST_SEASON, CAREER_SEASONS } = require('../config/season');
+const { buildSeason, selectByNames } = require('./derivedMetrics');
 
 const CFBD_BASE = 'https://apinext.collegefootballdata.com';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
@@ -140,7 +142,7 @@ const indexPPARows = (rows) => {
 /**
  * Fetch all stats for a given year, merge into unified lookup.
  */
-const fetchAllPlayerStats = async (year = 2025) => {
+const fetchAllPlayerStats = async (year = LAST_SEASON) => {
   const [passingRaw, rushingRaw, receivingRaw, ppaRaw] = await Promise.all([
     fetchSeasonStats(year, 'passing'),
     fetchSeasonStats(year, 'rushing'),
@@ -191,7 +193,7 @@ const fetchAllPlayerStats = async (year = 2025) => {
 /**
  * Fetch career stats across multiple seasons.
  */
-const fetchCareerStats = async (years = [2022, 2023, 2024, 2025]) => {
+const fetchCareerStats = async (years = CAREER_SEASONS) => {
   const cacheKey = `cfbd_career_v3_${years.join('-')}`;
 
   const cached = await pool.query(
@@ -263,4 +265,31 @@ const fetchCareerStats = async (years = [2022, 2023, 2024, 2025]) => {
   return career;
 };
 
-module.exports = { fetchCareerStats, fetchAllPlayerStats };
+/**
+ * Per-season lines with market-share metrics for the named players only.
+ * Returns { [normalizedName]: [seasonLine, ...] }, or null when the stats
+ * source is unavailable.
+ *
+ * Team totals are summed from the same player rows, so shares stay
+ * consistent with the player stats (which include postseason games) and no
+ * extra API calls are needed beyond the cached season stats.
+ */
+const fetchSeasonProfiles = async (names, years = CAREER_SEASONS) => {
+  const perSeason = await Promise.all(
+    years.map(async (year) => {
+      const [passing, rushing, receiving] = await Promise.all([
+        fetchSeasonStats(year, 'passing'),
+        fetchSeasonStats(year, 'rushing'),
+        fetchSeasonStats(year, 'receiving'),
+      ]);
+      if (!passing && !rushing && !receiving) return [];
+      return buildSeason(year, { passing, rushing, receiving }, null);
+    })
+  );
+
+  const lines = perSeason.flat();
+  if (lines.length === 0) return null;
+  return selectByNames(lines, names);
+};
+
+module.exports = { fetchCareerStats, fetchAllPlayerStats, fetchSeasonProfiles };

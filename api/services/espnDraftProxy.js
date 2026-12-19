@@ -1,3 +1,4 @@
+const { DRAFT_YEAR } = require('../config/season');
 // ESPN Public Core API — fetches actual NFL draft results.
 // Reference: https://github.com/pseudo-r/Public-ESPN-API
 //
@@ -106,7 +107,7 @@ const fetchDraftLive = async (year) => {
   return filtered;
 };
 
-const fetchDraftPicks = async (year = 2026) => {
+const fetchDraftPicks = async (year = DRAFT_YEAR) => {
   const key = cacheKey(year);
 
   const cached = await pool.query(

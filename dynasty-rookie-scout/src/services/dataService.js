@@ -1,3 +1,4 @@
+import { DRAFT_YEAR } from '../config/season';
 // Data service — Sleeper-first architecture
 // 1. Fetch career stats from backend (Railway proxies CFBD)
 // 2. Fetch rookies from Sleeper API (source of truth for valid rookies)
@@ -10,7 +11,6 @@ import { getProspects, getProspectById as getRawProspectById } from './rookiePro
 import { getDraftPicks, getNameAliases } from './draftData';
 import { fetchEspnDraftPicks } from './espnDraftApi';
 
-const DRAFT_YEAR = 2026;
 
 // Cache live data so we only fetch once per session
 let playersCache = null;

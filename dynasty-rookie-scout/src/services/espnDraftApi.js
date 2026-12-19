@@ -1,3 +1,4 @@
+import { DRAFT_YEAR } from '../config/season';
 // ESPN draft picks — fetched via our backend proxy (which hits ESPN's
 // public Core API and resolves athlete/team $refs server-side).
 //
@@ -41,7 +42,7 @@ const writeCache = (year, data) => {
  * Returns [] if the backend isn't reachable or has no data — callers should
  * fall back to whatever projected/static data they have.
  */
-export const fetchEspnDraftPicks = async (year = 2026) => {
+export const fetchEspnDraftPicks = async (year = DRAFT_YEAR) => {
   const cached = readCache(year);
   if (cached) return cached;
 
@@ -65,7 +66,7 @@ export const fetchEspnDraftPicks = async (year = 2026) => {
  * Force a fresh server-side pull (bypasses both client and server caches).
  * Use this from a manual "Refresh draft data" button.
  */
-export const refreshEspnDraftPicks = async (year = 2026) => {
+export const refreshEspnDraftPicks = async (year = DRAFT_YEAR) => {
   try {
     const res = await fetch(`${API_BASE}/api/draft/${year}/refresh`, { method: 'POST' });
     if (!res.ok) return [];
@@ -78,6 +79,6 @@ export const refreshEspnDraftPicks = async (year = 2026) => {
   }
 };
 
-export const clearEspnDraftCache = (year = 2026) => {
+export const clearEspnDraftCache = (year = DRAFT_YEAR) => {
   try { localStorage.removeItem(cacheKey(year)); } catch { /* noop */ }
 };

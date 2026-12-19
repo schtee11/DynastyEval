@@ -1,7 +1,8 @@
 const express = require('express');
 const pool = require('../db/pool');
 const { fetchSleeperRookies } = require('../services/sleeperProxy');
-const { fetchCareerStats, fetchAllPlayerStats } = require('../services/cfbdProxy');
+const { fetchCareerStats, fetchAllPlayerStats, fetchSeasonProfiles } = require('../services/cfbdProxy');
+const { DRAFT_YEAR, CAREER_SEASONS } = require('../config/season');
 
 const router = express.Router();
 
@@ -10,7 +11,7 @@ router.get('/', async (req, res) => {
   try {
     const [rookies, careerStats] = await Promise.all([
       fetchSleeperRookies(),
-      fetchCareerStats([2022, 2023, 2024, 2025]).catch(() => null),
+      fetchCareerStats().catch(() => null),
     ]);
 
     const stats = careerStats || {};
@@ -41,10 +42,34 @@ router.get('/', async (req, res) => {
   }
 });
 
+// POST /api/players/profiles — per-season lines with market-share metrics
+// Body: { names: ["Player Name", ...] } (the prospect pool, up to 500 names)
+router.post('/profiles', async (req, res) => {
+  try {
+    const names = Array.isArray(req.body?.names)
+      ? req.body.names.filter((n) => typeof n === 'string' && n.trim()).slice(0, 500)
+      : [];
+    if (names.length === 0) {
+      return res.status(400).json({ error: 'names must be a non-empty array of strings' });
+    }
+
+    const profiles = await fetchSeasonProfiles(names);
+    res.json({
+      draftYear: DRAFT_YEAR,
+      seasons: CAREER_SEASONS,
+      available: profiles != null,
+      profiles: profiles || {},
+    });
+  } catch (err) {
+    console.error('[Players] Profiles error:', err.message);
+    res.status(500).json({ error: 'Failed to fetch season profiles' });
+  }
+});
+
 // GET /api/players/debug/lookup/:name — look up a specific player's raw career stats
 router.get('/debug/lookup/:name', async (req, res) => {
   try {
-    const careerStats = await fetchCareerStats([2022, 2023, 2024, 2025]);
+    const careerStats = await fetchCareerStats();
     if (!careerStats) return res.json({ error: 'No career data' });
 
     const search = req.params.name.toLowerCase().replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim();
@@ -66,7 +91,7 @@ router.get('/debug/lookup/:name', async (req, res) => {
 // GET /api/players/debug/stat-types — show what CFBD actually returns
 router.get('/debug/stat-types', async (req, res) => {
   try {
-    const data = await fetchAllPlayerStats(2025);
+    const data = await fetchAllPlayerStats();
     if (!data) return res.json({ error: 'No data', statTypes: {} });
 
     // Collect samples per category type
@@ -166,7 +191,7 @@ router.get('/debug/coverage', async (req, res) => {
   try {
     const [rookies, careerStats] = await Promise.all([
       fetchSleeperRookies(),
-      fetchCareerStats([2022, 2023, 2024, 2025]).catch(() => null),
+      fetchCareerStats().catch(() => null),
     ]);
 
     const stats = careerStats || {};
@@ -216,7 +241,7 @@ router.get('/debug/coverage', async (req, res) => {
 // GET /api/players/:id/stats — individual player career stats
 router.get('/:id/stats', async (req, res) => {
   try {
-    const careerStats = await fetchCareerStats([2022, 2023, 2024, 2025]);
+    const careerStats = await fetchCareerStats();
     if (!careerStats) {
       return res.json({ stats: null });
     }

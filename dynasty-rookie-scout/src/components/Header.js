@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
 import { useAuth } from '../contexts/AuthContext';
+import { DRAFT_YEAR } from '../config/season';
 
 const SunIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -148,7 +149,7 @@ const Header = () => {
               color: 'var(--text-tertiary)', background: 'var(--bg-tertiary)',
               padding: '2px 7px', borderRadius: 'var(--radius-sm)',
             }}>
-              2026
+              {DRAFT_YEAR}
             </span>
           </>
         )}

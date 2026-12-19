@@ -1,3 +1,4 @@
+import { DRAFT_YEAR } from '../config/season';
 // Sleeper API service — the source of truth for identifying valid rookies.
 // Sleeper API is free, requires no auth key.
 // Docs: https://docs.sleeper.com
@@ -98,7 +99,7 @@ export const fetchSleeperPlayers = async () => {
 const MAX_ROOKIE_AGE = 27;
 const INACTIVE_STATUSES = new Set(['Inactive', 'Suspended', 'Physically Unable to Perform']);
 
-export const fetchSleeperRookies = async (draftYear = 2026) => {
+export const fetchSleeperRookies = async (draftYear = DRAFT_YEAR) => {
   const all = await fetchSleeperPlayers();
   return Object.values(all).filter((p) => {
     if (p.yearsExp !== 0) return false;

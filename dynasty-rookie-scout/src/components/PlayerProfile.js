@@ -8,6 +8,7 @@ import { useUserData } from '../contexts/UserDataContext';
 import DraftBadge from './DraftBadge';
 import ValueDelta from './ValueDelta';
 import ProspectGlance from './ProspectGlance';
+import ProductionProfile from './ProductionProfile';
 
 const StatRow = ({ label, value, benchmark, unit = '', allValues }) => {
   const displayValue = value == null || value === '' ? 'N/A' : value;
@@ -538,6 +539,9 @@ const PlayerProfile = ({ player, allPlayers, studiedPlayers, toggleStudied, onBa
           </div>
         </div>
       </div>
+
+      {/* ═══ PRODUCTION PROFILE ═══ */}
+      <ProductionProfile player={player} allPlayers={allPlayers} />
 
       {/* ═══ FILM & VIDEO ═══ */}
       <div style={{
