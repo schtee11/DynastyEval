@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from '../ThemeContext';
 import { useAuth } from '../contexts/AuthContext';
-import { DRAFT_YEAR } from '../config/season';
+import ClassSwitcher from './ClassSwitcher';
 
 const SunIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -144,13 +144,7 @@ const Header = () => {
             }} onClick={() => navigate('/')}>
               Dynasty Rookie Scout
             </h1>
-            <span className="header-class-badge" style={{
-              fontFamily: "'Inter', sans-serif", fontSize: 10, fontWeight: 600,
-              color: 'var(--text-tertiary)', background: 'var(--bg-tertiary)',
-              padding: '2px 7px', borderRadius: 'var(--radius-sm)',
-            }}>
-              {DRAFT_YEAR}
-            </span>
+            <ClassSwitcher />
           </>
         )}
       </div>

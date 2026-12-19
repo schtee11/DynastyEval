@@ -6,10 +6,11 @@ const CFBD_BASE = 'https://apinext.collegefootballdata.com';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 const COMPLETED_SEASON_TTL_MS = 30 * CACHE_TTL_MS;
 
-// A season from an earlier calendar year is finished and will not change,
-// so it is cached far longer. This keeps refreshes inside the API quota.
+// A season is final once its bowls and playoff are over (by February of the
+// next year). Final seasons are cached far longer, which keeps refreshes
+// inside the API quota.
 const ttlForSeason = (year) =>
-  Number(year) < new Date().getFullYear() ? COMPLETED_SEASON_TTL_MS : CACHE_TTL_MS;
+  new Date() >= new Date(Number(year) + 1, 1, 1) ? COMPLETED_SEASON_TTL_MS : CACHE_TTL_MS;
 
 const getApiKey = () => process.env.CFBD_API_KEY || '';
 

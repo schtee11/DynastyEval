@@ -6,7 +6,7 @@ import { DRAFT_YEAR } from '../config/season';
 // Primary use: fetch all rookies (years_exp === 0) from Sleeper, then
 // cross-reference with our prospect metadata to build the full player list.
 
-import { getProspects } from './rookieProspects2026';
+import { getProspects } from './prospects';
 import { attachCollegeStats, getManualStats } from './cfbdTransformer';
 
 const SLEEPER_BASE = 'https://api.sleeper.app/v1';

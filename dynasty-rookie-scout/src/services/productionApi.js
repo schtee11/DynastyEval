@@ -26,10 +26,13 @@ export const loadProductionProfiles = (players) => {
   const key = classKey(players);
   if (cache && cache.key === key) return cache.promise;
 
-  const names = [...new Set(players.map((p) => p.name).filter(Boolean))];
+  // Earlier names a player's stats may be filed under are requested too.
+  const names = [
+    ...new Set(players.flatMap((p) => [p.name, ...(p.aliases || [])]).filter(Boolean)),
+  ];
   const promise = apiFetch('/api/players/profiles', {
     method: 'POST',
-    body: JSON.stringify({ names }),
+    body: JSON.stringify({ names, draftYear: DRAFT_YEAR }),
   })
     .then((body) => {
       const missing = body.missing || {};

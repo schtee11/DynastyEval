@@ -387,8 +387,11 @@ export const generateOutlook = (player, allPlayers) => {
     outlook += `${player.name} is a Day 1 ${pos} with first-round draft capital. `;
   } else if (pick && pick <= 64) {
     outlook += `${player.name} is a Day 2 ${pos} who offers potential value. `;
-  } else {
+  } else if (pick) {
     outlook += `${player.name} is a developmental ${pos} prospect. `;
+  } else {
+    // No projected or actual draft slot yet: say nothing about capital.
+    outlook += `${player.name} is a ${pos} prospect whose draft slot is not known yet. `;
   }
 
   // Dynasty value context
@@ -405,8 +408,11 @@ export const generateOutlook = (player, allPlayers) => {
     outlook += `with an elite breakout profile and long-term ceiling. `;
   } else if (ba && ba <= 21) {
     outlook += `with a solid developmental trajectory. `;
-  } else {
+  } else if (ba) {
     outlook += `though the age profile limits the dynasty ceiling somewhat. `;
+  } else {
+    // No breakout age on file: end the sentence without an age claim.
+    outlook = outlook.replace(/, $/, '. ');
   }
 
   return outlook.trim();

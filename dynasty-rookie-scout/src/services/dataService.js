@@ -1,4 +1,4 @@
-import { DRAFT_YEAR } from '../config/season';
+import { DRAFT_YEAR, IS_PRE_DRAFT, IS_ORIGINAL_CLASS } from '../config/season';
 // Data service — Sleeper-first architecture
 // 1. Fetch career stats from backend (Railway proxies CFBD)
 // 2. Fetch rookies from Sleeper API (source of truth for valid rookies)
@@ -6,8 +6,8 @@ import { DRAFT_YEAR } from '../config/season';
 // 4. Attach college stats to each player
 
 import { buildRookiePlayersFromSleeper } from './sleeperApi';
-import { preloadCFBDStats } from './cfbdTransformer';
-import { getProspects, getProspectById as getRawProspectById } from './rookieProspects2026';
+import { preloadCFBDStats, attachCollegeStats } from './cfbdTransformer';
+import { getProspects, getProspectById as getRawProspectById } from './prospects';
 import { getDraftPicks, getNameAliases } from './draftData';
 import { fetchEspnDraftPicks } from './espnDraftApi';
 
@@ -47,6 +47,8 @@ const mapProspectToPlayer = (p) => ({
   dynastyADP: p.dynastyADP,
   rank: p.rank,
   playerComps: p.playerComps,
+  aliases: p.aliases || [],
+  declared: p.declared ?? null,
   advancedStats: p.advancedStats,
   stats: p.stats || null,
   _prospect: p,
@@ -82,7 +84,7 @@ const buildPickIndex = (picks, aliases, actual) => {
 
 const applyDraftData = (players, espnPicks = []) => {
   const aliases = getNameAliases();
-  const projectedIdx = buildPickIndex(getDraftPicks(), aliases, false);
+  const projectedIdx = buildPickIndex(IS_ORIGINAL_CLASS ? getDraftPicks() : [], aliases, false);
   const actualIdx = buildPickIndex(espnPicks, aliases, true);
 
   let actualApplied = 0;
@@ -142,7 +144,9 @@ export const getPlayers = async (onUpdate) => {
     // Step 2: Build player list from Sleeper (attachCollegeStats now has cfbdStatsMap)
     let players;
     try {
-      players = await buildRookiePlayersFromSleeper();
+      // Before the draft, Sleeper's rookie pool is the previous class, so a
+      // pre-draft class is built from the prospect list alone.
+      players = IS_PRE_DRAFT ? [] : await buildRookiePlayersFromSleeper();
     } catch (err) {
       console.warn('[DataService] Sleeper fetch failed, using static data:', err.message);
       dataSourceStatus.sleeper = { ok: false, reason: err.message };
@@ -157,6 +161,13 @@ export const getPlayers = async (onUpdate) => {
     if (!players || players.length === 0) {
       console.info('[DataService] No Sleeper rookies found — using static prospect data');
       players = getStaticPlayers();
+      // Attach whatever season stats the backend has for each prospect.
+      if (cfbdData) {
+        players = players.map((player) => {
+          const attached = attachCollegeStats(player.name, player.position, player._prospect);
+          return attached.stats ? { ...player, ...attached } : player;
+        });
+      }
       dataSourceStatus.source = 'static';
     } else {
       dataSourceStatus.source = 'sleeper';

@@ -22,8 +22,11 @@ import { useNavigate } from 'react-router-dom';
 import html2canvas from 'html2canvas';
 import { positionColors, getDraftCapitalInfo, getDraftRangeLabel, hasInjuryRisk } from '../utils/helpers';
 import SleeperSync from './SleeperSync';
+import { DRAFT_YEAR, IS_ORIGINAL_CLASS, classScopedKey } from '../config/season';
 
-const STORAGE_KEY_1QB = 'dynasty_myboard_1qb';
+const STORAGE_KEY_1QB = classScopedKey('dynasty_myboard_1qb');
+const ACTIVE_BOARD_KEY = classScopedKey('drs_active_board');
+const DEFAULT_BOARD_NAME = IS_ORIGINAL_CLASS ? 'My 1QB Board' : `My ${DRAFT_YEAR} 1QB Board`;
 
 /**
  * Check if a board position should show a pick marker.
@@ -278,18 +281,21 @@ const MyBoard = () => {
       if (user) {
         try {
           const boardsRes = await fetchMyBoards();
-          const boards = (boardsRes.boards || boardsRes || []).map(b => ({
-            ...b,
-            players: boardFromIds(b.player_ids),
-          }));
+          // Boards are saved as player ids, and each class has its own ids.
+          // Show only boards that belong to this class (or are still empty),
+          // so a board built for another class is never loaded blank and
+          // then saved over.
+          const boards = (boardsRes.boards || boardsRes || [])
+            .map(b => ({ ...b, players: boardFromIds(b.player_ids || []) }))
+            .filter(b => b.players.length > 0 || (b.player_ids || []).length === 0);
 
           if (boards.length === 0) {
             // Create a default board
             const ids = default1QB.map(p => p.id);
-            const created = await createBoard('My 1QB Board', 'oneQB', ids, 'private');
+            const created = await createBoard(DEFAULT_BOARD_NAME, 'oneQB', ids, 'private');
             const newBoard = {
               id: created.board?.id || created.id,
-              name: 'My 1QB Board',
+              name: DEFAULT_BOARD_NAME,
               format: 'oneQB',
               player_ids: ids,
               players: default1QB,
@@ -300,7 +306,7 @@ const MyBoard = () => {
           } else {
             setAllBoards(boards);
             // Restore last active or pick first
-            const savedId = localStorage.getItem('drs_active_board');
+            const savedId = localStorage.getItem(ACTIVE_BOARD_KEY);
             const restored = boards.find(b => String(b.id) === savedId);
             const active = restored || boards[0];
             setActiveBoardId(active.id);
@@ -325,7 +331,7 @@ const MyBoard = () => {
   // Save active board ID
   useEffect(() => {
     if (activeBoardId) {
-      try { localStorage.setItem('drs_active_board', String(activeBoardId)); } catch {}
+      try { localStorage.setItem(ACTIVE_BOARD_KEY, String(activeBoardId)); } catch {}
       // Update share state for new active board
       const board = allBoards.find(b => b.id === activeBoardId);
       if (board) {

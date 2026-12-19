@@ -255,7 +255,7 @@ const CompareView = ({ players, initialPlayerIds = [], onSelectPlayer }) => {
                     fontFamily: "'Inter', sans-serif", fontSize: 12,
                     color: 'var(--text-secondary)', marginBottom: 8,
                   }}>
-                    {[p.college, `${p.height} / ${p.weight} lbs`, `Age ${p.age}`].filter(Boolean).join(' · ')}
+                    {[p.college, p.height && p.weight ? `${p.height} / ${p.weight} lbs` : null, p.age ? `Age ${p.age}` : null].filter(Boolean).join(' · ')}
                   </div>
                   <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
                     <DraftBadge round={p.draftRound} pick={p.draftPick} team={p.draftTeam} isProjected={p.draftIsProjected} />

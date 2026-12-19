@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { loadProductionProfiles } from '../services/productionApi';
 import { computePercentile, getPercentileColor } from '../utils/helpers';
+import { DRAFT_YEAR, IS_PRE_DRAFT } from '../config/season';
 import {
   buildProspectLinks,
   formatMetric,
@@ -141,6 +142,14 @@ const ProductionProfile = ({ player, allPlayers }) => {
   return (
     <div style={card}>
       <h3 style={heading}>Production Profile</h3>
+
+      {IS_PRE_DRAFT && (
+        <div style={{ ...note, marginBottom: 12 }}>
+          {player.declared === true
+            ? `Reported as declared for the ${DRAFT_YEAR} draft.`
+            : `Not yet reported as declared for the ${DRAFT_YEAR} draft; he may return to school.`}
+        </div>
+      )}
 
       {state.status === 'loading' && <div style={note}>Loading season-by-season stats…</div>}
 

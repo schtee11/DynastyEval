@@ -1,0 +1,1158 @@
+{
+ "draftYear": 2027,
+ "lastSeason": 2026,
+ "retrieved": "2026-12-18",
+ "notes": "Rankings were read from the public pages below on the retrieved date. School names are normalised to the stats provider's spelling (for example Mississippi -> Ole Miss, Cal -> California, FIU -> Florida International). Declaration status is provisional until the mid-January deadline.",
+ "sources": [
+  {
+   "id": "draftSharksSF",
+   "label": "Draft Sharks 2027 Superflex Rookie Rankings",
+   "url": "https://www.draftsharks.com/article/2027-superflex-rookie-rankings",
+   "published": "2026-11-04",
+   "format": "superflex",
+   "entries": [
+    {
+     "rank": 1,
+     "name": "Jeremiah Smith",
+     "school": "Ohio State",
+     "position": "WR"
+    },
+    {
+     "rank": 2,
+     "name": "Charlie Becker",
+     "school": "Indiana",
+     "position": "WR"
+    },
+    {
+     "rank": 3,
+     "name": "Drew Mestemaker",
+     "school": "Oklahoma State",
+     "position": "QB"
+    },
+    {
+     "rank": 4,
+     "name": "Jadan Baugh",
+     "school": "Florida",
+     "position": "RB"
+    },
+    {
+     "rank": 5,
+     "name": "Darian Mensah",
+     "school": "Miami",
+     "position": "QB"
+    },
+    {
+     "rank": 6,
+     "name": "Cam Coleman",
+     "school": "Texas",
+     "position": "WR"
+    },
+    {
+     "rank": 7,
+     "name": "KJ Duff",
+     "school": "Rutgers",
+     "position": "WR"
+    },
+    {
+     "rank": 8,
+     "name": "Nick Marsh",
+     "school": "Indiana",
+     "position": "WR"
+    },
+    {
+     "rank": 9,
+     "name": "Kewan Lacy",
+     "school": "Ole Miss",
+     "position": "RB"
+    },
+    {
+     "rank": 10,
+     "name": "Dante Moore",
+     "school": "Oregon",
+     "position": "QB"
+    },
+    {
+     "rank": 11,
+     "name": "Trinidad Chambliss",
+     "school": "Ole Miss",
+     "position": "QB"
+    },
+    {
+     "rank": 12,
+     "name": "Jamari Johnson",
+     "school": "Oregon",
+     "position": "TE"
+    },
+    {
+     "rank": 13,
+     "name": "Trey'Dez Green",
+     "school": "LSU",
+     "position": "TE"
+    },
+    {
+     "rank": 14,
+     "name": "Reed Harris",
+     "school": "Arizona State",
+     "position": "WR"
+    },
+    {
+     "rank": 15,
+     "name": "Jackson Harris",
+     "school": "LSU",
+     "position": "WR"
+    },
+    {
+     "rank": 16,
+     "name": "Deuce Alexander",
+     "school": "Ole Miss",
+     "position": "WR"
+    },
+    {
+     "rank": 17,
+     "name": "Duce Robinson",
+     "school": "Florida State",
+     "position": "WR"
+    },
+    {
+     "rank": 18,
+     "name": "Ahmad Hardy",
+     "school": "Missouri",
+     "position": "RB"
+    },
+    {
+     "rank": 19,
+     "name": "Mark Fletcher",
+     "school": "Miami",
+     "position": "RB"
+    },
+    {
+     "rank": 20,
+     "name": "CJ Carr",
+     "school": "Notre Dame",
+     "position": "QB"
+    },
+    {
+     "rank": 21,
+     "name": "Jamal Roberts",
+     "school": "Missouri",
+     "position": "RB"
+    },
+    {
+     "rank": 22,
+     "name": "Ryan Coleman-Williams",
+     "school": "Alabama",
+     "position": "WR"
+    },
+    {
+     "rank": 23,
+     "name": "Ryan Wingo",
+     "school": "Texas",
+     "position": "WR"
+    },
+    {
+     "rank": 24,
+     "name": "Dylan Riley",
+     "school": "Boise State",
+     "position": "RB"
+    },
+    {
+     "rank": 25,
+     "name": "Austin Simmons",
+     "school": "Missouri",
+     "position": "QB"
+    },
+    {
+     "rank": 26,
+     "name": "Isaac Brown",
+     "school": "Louisville",
+     "position": "RB"
+    },
+    {
+     "rank": 27,
+     "name": "Isaiah Sategna III",
+     "school": "Oklahoma",
+     "position": "WR"
+    },
+    {
+     "rank": 28,
+     "name": "DJ Vonnahme",
+     "school": "Iowa",
+     "position": "TE"
+    },
+    {
+     "rank": 29,
+     "name": "Arch Manning",
+     "school": "Texas",
+     "position": "QB"
+    },
+    {
+     "rank": 30,
+     "name": "LaNorris Sellers",
+     "school": "South Carolina",
+     "position": "QB"
+    },
+    {
+     "rank": 31,
+     "name": "Bryant Wesco",
+     "school": "Clemson",
+     "position": "WR"
+    },
+    {
+     "rank": 32,
+     "name": "Antwan Raymond",
+     "school": "Rutgers",
+     "position": "RB"
+    },
+    {
+     "rank": 33,
+     "name": "LJ Martin",
+     "school": "BYU",
+     "position": "RB"
+    },
+    {
+     "rank": 34,
+     "name": "Wyatt Young",
+     "school": "Oklahoma State",
+     "position": "WR"
+    },
+    {
+     "rank": 35,
+     "name": "Mario Craver",
+     "school": "Texas A&M",
+     "position": "WR"
+    },
+    {
+     "rank": 36,
+     "name": "Luke Reynolds",
+     "school": "Virginia Tech",
+     "position": "TE"
+    },
+    {
+     "rank": 37,
+     "name": "Cameron Dickey",
+     "school": "Texas Tech",
+     "position": "RB"
+    },
+    {
+     "rank": 38,
+     "name": "Jayden Maiava",
+     "school": "USC",
+     "position": "QB"
+    },
+    {
+     "rank": 39,
+     "name": "Omarion Miller",
+     "school": "Arizona State",
+     "position": "WR"
+    },
+    {
+     "rank": 40,
+     "name": "Raleek Brown",
+     "school": "Texas",
+     "position": "RB"
+    },
+    {
+     "rank": 41,
+     "name": "Terrance Carter",
+     "school": "Texas Tech",
+     "position": "TE"
+    },
+    {
+     "rank": 42,
+     "name": "Nate Frazier",
+     "school": "Georgia",
+     "position": "RB"
+    },
+    {
+     "rank": 43,
+     "name": "Connor Weigman",
+     "school": "Houston",
+     "position": "QB"
+    },
+    {
+     "rank": 44,
+     "name": "TJ Moore",
+     "school": "Clemson",
+     "position": "WR"
+    },
+    {
+     "rank": 45,
+     "name": "Amare Thomas",
+     "school": "Houston",
+     "position": "WR"
+    },
+    {
+     "rank": 46,
+     "name": "Cam Cook",
+     "school": "West Virginia",
+     "position": "RB"
+    },
+    {
+     "rank": 47,
+     "name": "Wayne Knight",
+     "school": "UCLA",
+     "position": "RB"
+    },
+    {
+     "rank": 48,
+     "name": "Waymond Jordan",
+     "school": "USC",
+     "position": "RB"
+    },
+    {
+     "rank": 49,
+     "name": "Brendan Sorsby",
+     "school": "Texas Tech",
+     "position": "QB"
+    },
+    {
+     "rank": 50,
+     "name": "DeSean Bishop",
+     "school": "Tennessee",
+     "position": "RB"
+    },
+    {
+     "rank": 51,
+     "name": "Junior Sherrill",
+     "school": "Vanderbilt",
+     "position": "WR"
+    },
+    {
+     "rank": 52,
+     "name": "Julian Sayin",
+     "school": "Ohio State",
+     "position": "QB"
+    },
+    {
+     "rank": 53,
+     "name": "Nyck Harbor",
+     "school": "South Carolina",
+     "position": "WR"
+    },
+    {
+     "rank": 54,
+     "name": "Rocky Beers",
+     "school": "Oklahoma",
+     "position": "TE"
+    },
+    {
+     "rank": 55,
+     "name": "Hollywood Smothers",
+     "school": "Texas",
+     "position": "RB"
+    },
+    {
+     "rank": 56,
+     "name": "Mike Matthews",
+     "school": "Tennessee",
+     "position": "WR"
+    },
+    {
+     "rank": 57,
+     "name": "Chris Marshall",
+     "school": "Arkansas",
+     "position": "WR"
+    },
+    {
+     "rank": 58,
+     "name": "Justice Haynes",
+     "school": "Georgia Tech",
+     "position": "RB"
+    },
+    {
+     "rank": 59,
+     "name": "Beau Sparks",
+     "school": "Texas State",
+     "position": "WR"
+    },
+    {
+     "rank": 60,
+     "name": "Justin Bowick",
+     "school": "Oklahoma State",
+     "position": "WR"
+    },
+    {
+     "rank": 61,
+     "name": "Fluff Bothwell",
+     "school": "Mississippi State",
+     "position": "RB"
+    },
+    {
+     "rank": 62,
+     "name": "Benjamin Brahmer",
+     "school": "Penn State",
+     "position": "TE"
+    },
+    {
+     "rank": 63,
+     "name": "Cooper Barkate",
+     "school": "Miami",
+     "position": "WR"
+    },
+    {
+     "rank": 64,
+     "name": "CJ Bailey",
+     "school": "NC State",
+     "position": "QB"
+    },
+    {
+     "rank": 65,
+     "name": "CJ Baxter",
+     "school": "Kentucky",
+     "position": "RB"
+    },
+    {
+     "rank": 66,
+     "name": "Kamari Moulton",
+     "school": "Iowa",
+     "position": "RB"
+    },
+    {
+     "rank": 67,
+     "name": "Sam Leavitt",
+     "school": "LSU",
+     "position": "QB"
+    },
+    {
+     "rank": 68,
+     "name": "Easton Messer",
+     "school": "Florida International",
+     "position": "WR"
+    },
+    {
+     "rank": 69,
+     "name": "Giovanni Lopez",
+     "school": "Wake Forest",
+     "position": "QB"
+    },
+    {
+     "rank": 70,
+     "name": "Micahi Danzy",
+     "school": "Florida State",
+     "position": "WR"
+    },
+    {
+     "rank": 71,
+     "name": "Jahiem White",
+     "school": "North Texas",
+     "position": "RB"
+    },
+    {
+     "rank": 72,
+     "name": "Braylon Staley",
+     "school": "Tennessee",
+     "position": "WR"
+    },
+    {
+     "rank": 73,
+     "name": "Dorian Thomas",
+     "school": "California",
+     "position": "TE"
+    },
+    {
+     "rank": 74,
+     "name": "Keyjuan Brown",
+     "school": "Louisville",
+     "position": "RB"
+    },
+    {
+     "rank": 75,
+     "name": "Kenny Johnson",
+     "school": "Texas Tech",
+     "position": "WR"
+    }
+   ]
+  },
+  {
+   "id": "draftSharks1QB",
+   "label": "Draft Sharks 2027 Rookie Rankings (1QB)",
+   "url": "https://www.draftsharks.com/article/2027-rookie-rankings",
+   "published": "2026-11-05",
+   "format": "oneQB",
+   "entries": [
+    {
+     "rank": 1,
+     "name": "Jeremiah Smith",
+     "school": "Ohio State",
+     "position": "WR"
+    },
+    {
+     "rank": 2,
+     "name": "Charlie Becker",
+     "school": "Indiana",
+     "position": "WR"
+    },
+    {
+     "rank": 3,
+     "name": "Jadan Baugh",
+     "school": "Florida",
+     "position": "RB"
+    },
+    {
+     "rank": 4,
+     "name": "Cam Coleman",
+     "school": "Texas",
+     "position": "WR"
+    },
+    {
+     "rank": 5,
+     "name": "KJ Duff",
+     "school": "Rutgers",
+     "position": "WR"
+    },
+    {
+     "rank": 6,
+     "name": "Nick Marsh",
+     "school": "Indiana",
+     "position": "WR"
+    },
+    {
+     "rank": 7,
+     "name": "Kewan Lacy",
+     "school": "Ole Miss",
+     "position": "RB"
+    },
+    {
+     "rank": 8,
+     "name": "Jamari Johnson",
+     "school": "Oregon",
+     "position": "TE"
+    },
+    {
+     "rank": 9,
+     "name": "Trey'Dez Green",
+     "school": "LSU",
+     "position": "TE"
+    },
+    {
+     "rank": 10,
+     "name": "Reed Harris",
+     "school": "Arizona State",
+     "position": "WR"
+    },
+    {
+     "rank": 11,
+     "name": "Deuce Alexander",
+     "school": "Ole Miss",
+     "position": "WR"
+    },
+    {
+     "rank": 12,
+     "name": "Jackson Harris",
+     "school": "LSU",
+     "position": "WR"
+    },
+    {
+     "rank": 13,
+     "name": "Duce Robinson",
+     "school": "Florida State",
+     "position": "WR"
+    },
+    {
+     "rank": 14,
+     "name": "Ahmad Hardy",
+     "school": "Missouri",
+     "position": "RB"
+    },
+    {
+     "rank": 15,
+     "name": "Drew Mestemaker",
+     "school": "Oklahoma State",
+     "position": "QB"
+    },
+    {
+     "rank": 16,
+     "name": "Mark Fletcher",
+     "school": "Miami",
+     "position": "RB"
+    },
+    {
+     "rank": 17,
+     "name": "Jamal Roberts",
+     "school": "Missouri",
+     "position": "RB"
+    },
+    {
+     "rank": 18,
+     "name": "Ryan Coleman-Williams",
+     "school": "Alabama",
+     "position": "WR"
+    },
+    {
+     "rank": 19,
+     "name": "Darian Mensah",
+     "school": "Miami",
+     "position": "QB"
+    },
+    {
+     "rank": 20,
+     "name": "Ryan Wingo",
+     "school": "Texas",
+     "position": "WR"
+    },
+    {
+     "rank": 21,
+     "name": "Dylan Riley",
+     "school": "Boise State",
+     "position": "RB"
+    },
+    {
+     "rank": 22,
+     "name": "Isaac Brown",
+     "school": "Louisville",
+     "position": "RB"
+    },
+    {
+     "rank": 23,
+     "name": "Isaiah Sategna III",
+     "school": "Oklahoma",
+     "position": "WR"
+    },
+    {
+     "rank": 24,
+     "name": "DJ Vonnahme",
+     "school": "Iowa",
+     "position": "TE"
+    },
+    {
+     "rank": 25,
+     "name": "Dante Moore",
+     "school": "Oregon",
+     "position": "QB"
+    },
+    {
+     "rank": 26,
+     "name": "Trinidad Chambliss",
+     "school": "Ole Miss",
+     "position": "QB"
+    },
+    {
+     "rank": 27,
+     "name": "Bryant Wesco",
+     "school": "Clemson",
+     "position": "WR"
+    },
+    {
+     "rank": 28,
+     "name": "Antwan Raymond",
+     "school": "Rutgers",
+     "position": "RB"
+    },
+    {
+     "rank": 29,
+     "name": "LJ Martin",
+     "school": "BYU",
+     "position": "RB"
+    },
+    {
+     "rank": 30,
+     "name": "Wyatt Young",
+     "school": "Oklahoma State",
+     "position": "WR"
+    },
+    {
+     "rank": 31,
+     "name": "Mario Craver",
+     "school": "Texas A&M",
+     "position": "WR"
+    },
+    {
+     "rank": 32,
+     "name": "CJ Carr",
+     "school": "Notre Dame",
+     "position": "QB"
+    },
+    {
+     "rank": 33,
+     "name": "Luke Reynolds",
+     "school": "Virginia Tech",
+     "position": "TE"
+    },
+    {
+     "rank": 34,
+     "name": "Cameron Dickey",
+     "school": "Texas Tech",
+     "position": "RB"
+    },
+    {
+     "rank": 35,
+     "name": "Omarion Miller",
+     "school": "Arizona State",
+     "position": "WR"
+    },
+    {
+     "rank": 36,
+     "name": "Austin Simmons",
+     "school": "Missouri",
+     "position": "QB"
+    },
+    {
+     "rank": 37,
+     "name": "Raleek Brown",
+     "school": "Texas",
+     "position": "RB"
+    },
+    {
+     "rank": 38,
+     "name": "Terrance Carter",
+     "school": "Texas Tech",
+     "position": "TE"
+    },
+    {
+     "rank": 39,
+     "name": "Nate Frazier",
+     "school": "Georgia",
+     "position": "RB"
+    },
+    {
+     "rank": 40,
+     "name": "Arch Manning",
+     "school": "Texas",
+     "position": "QB"
+    },
+    {
+     "rank": 41,
+     "name": "TJ Moore",
+     "school": "Clemson",
+     "position": "WR"
+    },
+    {
+     "rank": 42,
+     "name": "Amare Thomas",
+     "school": "Houston",
+     "position": "WR"
+    },
+    {
+     "rank": 43,
+     "name": "Cam Cook",
+     "school": "West Virginia",
+     "position": "RB"
+    },
+    {
+     "rank": 44,
+     "name": "Wayne Knight",
+     "school": "UCLA",
+     "position": "RB"
+    },
+    {
+     "rank": 45,
+     "name": "LaNorris Sellers",
+     "school": "South Carolina",
+     "position": "QB"
+    },
+    {
+     "rank": 46,
+     "name": "Waymond Jordan",
+     "school": "USC",
+     "position": "RB"
+    },
+    {
+     "rank": 47,
+     "name": "DeSean Bishop",
+     "school": "Tennessee",
+     "position": "RB"
+    },
+    {
+     "rank": 48,
+     "name": "Junior Sherrill",
+     "school": "Vanderbilt",
+     "position": "WR"
+    },
+    {
+     "rank": 49,
+     "name": "Jayden Maiava",
+     "school": "USC",
+     "position": "QB"
+    },
+    {
+     "rank": 50,
+     "name": "Nyck Harbor",
+     "school": "South Carolina",
+     "position": "WR"
+    },
+    {
+     "rank": 51,
+     "name": "Rocky Beers",
+     "school": "Oklahoma",
+     "position": "TE"
+    },
+    {
+     "rank": 52,
+     "name": "Hollywood Smothers",
+     "school": "Texas",
+     "position": "RB"
+    },
+    {
+     "rank": 53,
+     "name": "Mike Matthews",
+     "school": "Tennessee",
+     "position": "WR"
+    },
+    {
+     "rank": 54,
+     "name": "Chris Marshall",
+     "school": "Arkansas",
+     "position": "WR"
+    },
+    {
+     "rank": 55,
+     "name": "Justice Haynes",
+     "school": "Georgia Tech",
+     "position": "RB"
+    },
+    {
+     "rank": 56,
+     "name": "Beau Sparks",
+     "school": "Texas State",
+     "position": "WR"
+    },
+    {
+     "rank": 57,
+     "name": "Justin Bowick",
+     "school": "Oklahoma State",
+     "position": "WR"
+    },
+    {
+     "rank": 58,
+     "name": "Fluff Bothwell",
+     "school": "Mississippi State",
+     "position": "RB"
+    },
+    {
+     "rank": 59,
+     "name": "Benjamin Brahmer",
+     "school": "Penn State",
+     "position": "TE"
+    },
+    {
+     "rank": 60,
+     "name": "Cooper Barkate",
+     "school": "Miami",
+     "position": "WR"
+    },
+    {
+     "rank": 61,
+     "name": "CJ Baxter",
+     "school": "Kentucky",
+     "position": "RB"
+    },
+    {
+     "rank": 62,
+     "name": "Kamari Moulton",
+     "school": "Iowa",
+     "position": "RB"
+    },
+    {
+     "rank": 63,
+     "name": "Easton Messer",
+     "school": "Florida International",
+     "position": "WR"
+    },
+    {
+     "rank": 64,
+     "name": "Micahi Danzy",
+     "school": "Florida State",
+     "position": "WR"
+    },
+    {
+     "rank": 65,
+     "name": "Jahiem White",
+     "school": "North Texas",
+     "position": "RB"
+    },
+    {
+     "rank": 66,
+     "name": "Braylon Staley",
+     "school": "Tennessee",
+     "position": "WR"
+    },
+    {
+     "rank": 67,
+     "name": "Connor Weigman",
+     "school": "Houston",
+     "position": "QB"
+    },
+    {
+     "rank": 68,
+     "name": "Dorian Thomas",
+     "school": "California",
+     "position": "TE"
+    },
+    {
+     "rank": 69,
+     "name": "Keyjuan Brown",
+     "school": "Louisville",
+     "position": "RB"
+    },
+    {
+     "rank": 70,
+     "name": "Kenny Johnson",
+     "school": "Texas Tech",
+     "position": "WR"
+    },
+    {
+     "rank": 71,
+     "name": "Brendan Sorsby",
+     "school": "Texas Tech",
+     "position": "QB"
+    },
+    {
+     "rank": 72,
+     "name": "Caleb Komolafe",
+     "school": "Northwestern",
+     "position": "RB"
+    },
+    {
+     "rank": 73,
+     "name": "Jordan Faison",
+     "school": "Notre Dame",
+     "position": "WR"
+    },
+    {
+     "rank": 74,
+     "name": "Que'Sean Brown",
+     "school": "Virginia Tech",
+     "position": "WR"
+    },
+    {
+     "rank": 75,
+     "name": "Carlos Hernandez",
+     "school": "Wake Forest",
+     "position": "WR"
+    }
+   ]
+  },
+  {
+   "id": "dynastyNerdsSF",
+   "label": "Dynasty Nerds 2027 Superflex Rookie Big Board",
+   "url": "https://www.dynastynerds.com/big-board/rookie/superflex/",
+   "published": "2026-12-16",
+   "format": "superflex",
+   "entries": [
+    {
+     "rank": 1,
+     "name": "Jeremiah Smith",
+     "school": "Ohio State",
+     "position": "WR",
+     "height": "6-3",
+     "weight": 223
+    },
+    {
+     "rank": 2,
+     "name": "Charlie Becker",
+     "school": "Indiana",
+     "position": "WR",
+     "height": "6-4",
+     "weight": 208
+    },
+    {
+     "rank": 3,
+     "name": "Drew Mestemaker",
+     "school": "Oklahoma State",
+     "position": "QB",
+     "height": "6-3",
+     "weight": 215
+    },
+    {
+     "rank": 4,
+     "name": "Darian Mensah",
+     "school": "Miami",
+     "position": "QB",
+     "height": "6-3",
+     "weight": 205
+    },
+    {
+     "rank": 5,
+     "name": "Jadan Baugh",
+     "school": "Florida",
+     "position": "RB",
+     "height": "6-1",
+     "weight": 225
+    },
+    {
+     "rank": 6,
+     "name": "Austin Simmons",
+     "school": "Missouri",
+     "position": "QB",
+     "height": "6-4",
+     "weight": 220
+    },
+    {
+     "rank": 7,
+     "name": "KJ Duff",
+     "school": "Rutgers",
+     "position": "WR",
+     "height": "6-6",
+     "weight": 225
+    },
+    {
+     "rank": 8,
+     "name": "Reed Harris",
+     "school": "Arizona State",
+     "position": "WR",
+     "height": "6-5",
+     "weight": 220
+    },
+    {
+     "rank": 9,
+     "name": "Nick Marsh",
+     "school": "Indiana",
+     "position": "WR",
+     "height": "6-3",
+     "weight": 210
+    },
+    {
+     "rank": 10,
+     "name": "CJ Carr",
+     "school": "Notre Dame",
+     "position": "QB",
+     "height": "6-2",
+     "weight": 215
+    },
+    {
+     "rank": 11,
+     "name": "Kewan Lacy",
+     "school": "Ole Miss",
+     "position": "RB",
+     "height": "5-11",
+     "weight": 205
+    },
+    {
+     "rank": 12,
+     "name": "Deuce Alexander",
+     "school": "Ole Miss",
+     "position": "WR",
+     "height": "6-0",
+     "weight": 180
+    },
+    {
+     "rank": 13,
+     "name": "Nate Frazier",
+     "school": "Georgia",
+     "position": "RB",
+     "height": "5-10",
+     "weight": 205
+    },
+    {
+     "rank": 14,
+     "name": "Trey'Dez Green",
+     "school": "LSU",
+     "position": "TE",
+     "height": "6-7",
+     "weight": 237
+    },
+    {
+     "rank": 15,
+     "name": "Wyatt Young",
+     "school": "Oklahoma State",
+     "position": "WR",
+     "height": "6-0",
+     "weight": 199
+    },
+    {
+     "rank": 16,
+     "name": "Jackson Harris",
+     "school": "LSU",
+     "position": "WR",
+     "height": "6-2",
+     "weight": 202
+    },
+    {
+     "rank": 17,
+     "name": "Cam Coleman",
+     "school": "Texas",
+     "position": "WR",
+     "height": "6-3",
+     "weight": 204
+    },
+    {
+     "rank": 18,
+     "name": "Carlos Hernandez",
+     "school": "Wake Forest",
+     "position": "WR",
+     "height": "6-0",
+     "weight": 190
+    },
+    {
+     "rank": 19,
+     "name": "Arch Manning",
+     "school": "Texas",
+     "position": "QB",
+     "height": "6-4",
+     "weight": 225
+    },
+    {
+     "rank": 20,
+     "name": "Jamari Johnson",
+     "school": "Oregon",
+     "position": "TE",
+     "height": "6-5",
+     "weight": 255
+    },
+    {
+     "rank": 21,
+     "name": "Trinidad Chambliss",
+     "school": "Ole Miss",
+     "position": "QB",
+     "height": "6-1",
+     "weight": 200
+    },
+    {
+     "rank": 22,
+     "name": "Wayshawn Parker",
+     "school": "Utah",
+     "position": "RB",
+     "height": "5-10",
+     "weight": 205
+    },
+    {
+     "rank": 23,
+     "name": "Ryan Coleman-Williams",
+     "school": "Alabama",
+     "position": "WR",
+     "height": "6-0",
+     "weight": 184
+    },
+    {
+     "rank": 24,
+     "name": "Luke Reynolds",
+     "school": "Virginia Tech",
+     "position": "TE",
+     "height": "6-4",
+     "weight": 250
+    },
+    {
+     "rank": 25,
+     "name": "Ahmad Hardy",
+     "school": "Missouri",
+     "position": "RB",
+     "height": "5-10",
+     "weight": 210
+    }
+   ]
+  }
+ ],
+ "declared": {
+  "source": {
+   "label": "Footballguys 2027 Big Board v7.1",
+   "url": "https://www.footballguys.com/article/2027-dynasty-rookie-rankings-big-board-v71",
+   "published": "2026-12-09"
+  },
+  "players": [
+   "Austin Simmons",
+   "Cam Cook",
+   "Junior Sherrill"
+  ]
+ },
+ "aliases": {
+  "Ryan Coleman-Williams": [
+   "Ryan Williams"
+  ],
+  "Hollywood Smothers": [
+   "Daylan Smothers"
+  ],
+  "Fluff Bothwell": [
+   "Kentrel Bothwell"
+  ]
+ }
+}

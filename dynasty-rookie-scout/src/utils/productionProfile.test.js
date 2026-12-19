@@ -147,3 +147,35 @@ describe('incomplete seasons', () => {
     expect(s.peakHeadline.season).toBe(2025);
   });
 });
+
+describe('earlier names (aliases)', () => {
+  const players = [
+    { id: 1, name: 'Ryan Coleman-Williams', aliases: ['Ryan Williams'], position: 'WR', college: 'Alabama', age: null },
+  ];
+
+  it('merges seasons filed under an earlier name at the listed school', () => {
+    const byName = {
+      'ryan colemanwilliams': [recLine(2026, 'Alabama', 70, 1000, 9, { recDominator: 0.3, yptpa: 2.2 })],
+      'ryan williams': [recLine(2025, 'Alabama', 50, 700, 5, { recDominator: 0.22, yptpa: 1.8 })],
+    };
+    const profile = buildClassProfiles(players, byName, 2027).get(1);
+    expect(profile.seasons.map((s) => s.season)).toEqual([2025, 2026]);
+    expect(profile.breakout.season).toBe(2025);
+  });
+
+  it('never accepts an earlier-name line from a different school', () => {
+    const byName = {
+      'ryan colemanwilliams': [recLine(2026, 'Alabama', 70, 1000, 9, { recDominator: 0.3, yptpa: 2.2 })],
+      'ryan williams': [recLine(2025, 'Somewhere Else', 40, 500, 4, { recDominator: 0.25, yptpa: 1.5 })],
+    };
+    const profile = buildClassProfiles(players, byName, 2027).get(1);
+    expect(profile.seasons.map((s) => s.season)).toEqual([2026]);
+  });
+
+  it('handles a player with no listed age', () => {
+    const byName = { 'ryan colemanwilliams': [recLine(2026, 'Alabama', 70, 1000, 9, { recDominator: 0.3, yptpa: 2.2 })] };
+    const profile = buildClassProfiles(players, byName, 2027).get(1);
+    expect(profile.breakout.age).toBeNull();
+    expect(profile.seasons[0].age).toBeNull();
+  });
+});

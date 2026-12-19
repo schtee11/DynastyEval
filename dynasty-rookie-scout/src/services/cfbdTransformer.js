@@ -3,6 +3,8 @@
 // Data source: Railway backend API (proxies CFBD data server-side)
 // All proprietary data sources (PFF, RAS) have been removed.
 
+import { classQuery } from '../config/season';
+
 const API_BASE = process.env.REACT_APP_API_URL || '';
 
 // ── CFBD data cache (loaded once from backend, shared across all players) ──
@@ -21,7 +23,7 @@ export const preloadCFBDStats = async () => {
   if (cfbdStatsMap) return cfbdStatsMap;
   if (cfbdLoadPromise) return cfbdLoadPromise;
 
-  cfbdLoadPromise = fetch(`${API_BASE}/api/players`)
+  cfbdLoadPromise = fetch(`${API_BASE}/api/players${classQuery()}`)
     .then(async (res) => {
       if (!res.ok) throw new Error(`API ${res.status}`);
       const data = await res.json();

@@ -2,16 +2,22 @@ const express = require('express');
 const pool = require('../db/pool');
 const { fetchSleeperRookies } = require('../services/sleeperProxy');
 const { fetchCareerStats, fetchAllPlayerStats, fetchSeasonProfiles } = require('../services/cfbdProxy');
-const { DRAFT_YEAR, CAREER_SEASONS } = require('../config/season');
+const { seasonsFor, parseDraftYear } = require('../config/season');
 
 const router = express.Router();
 
 // GET /api/players — all rookies with stats
 router.get('/', async (req, res) => {
   try {
+    // ?draftYear picks the class; ?scope=last returns only that class's
+    // final college season instead of four-season totals.
+    const draftYear = parseDraftYear(req.query.draftYear);
+    const seasons = seasonsFor(draftYear);
+    const years = req.query.scope === 'last' ? seasons.slice(-1) : seasons;
+
     const [rookies, careerStats] = await Promise.all([
       fetchSleeperRookies(),
-      fetchCareerStats().catch(() => null),
+      fetchCareerStats(years).catch(() => null),
     ]);
 
     const stats = careerStats || {};
@@ -53,10 +59,12 @@ router.post('/profiles', async (req, res) => {
       return res.status(400).json({ error: 'names must be a non-empty array of strings' });
     }
 
-    const result = await fetchSeasonProfiles(names);
+    const draftYear = parseDraftYear(req.body?.draftYear);
+    const seasons = seasonsFor(draftYear);
+    const result = await fetchSeasonProfiles(names, seasons);
     res.json({
-      draftYear: DRAFT_YEAR,
-      seasons: CAREER_SEASONS,
+      draftYear,
+      seasons,
       available: result != null,
       profiles: result ? result.profiles : {},
       // { season: [categories that could not be loaded] }

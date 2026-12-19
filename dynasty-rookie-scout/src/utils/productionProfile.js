@@ -89,10 +89,13 @@ export const selectProspectLines = (allLines, { college, position }) => {
   for (const season of [...bySeason.keys()].sort((a, b) => a - b)) {
     const candidates = bySeason.get(season);
     const atSchool = candidates.find((c) => normTeam(c.team) === wantTeam);
+    // A line found under an earlier name is only trusted at the listed
+    // school; elsewhere it is far more likely to be a different person.
+    const elsewhere = candidates.filter((c) => !c.viaAlias);
     if (atSchool) {
       lines.push({ ...atSchool, otherTeam: false });
       schoolMatches += 1;
-    } else if (candidates.length === 1) {
+    } else if (elsewhere.length === 1 && candidates.length === 1) {
       lines.push({ ...candidates[0], otherTeam: true });
     } else {
       ambiguousSeasons.push(season);
@@ -135,7 +138,7 @@ export const summarizeProduction = (lines, { position, age, draftYear }) => {
   const threshold = BREAKOUT_THRESHOLDS[position] ?? null;
 
   const seasonAge = (season) =>
-    Number.isFinite(age) && Number.isFinite(draftYear) ? age - (draftYear - season) : null;
+    age != null && Number.isFinite(age) && Number.isFinite(draftYear) ? age - (draftYear - season) : null;
 
   let breakout = null;
   let peakHeadline = null;
@@ -177,12 +180,16 @@ export const summarizeProduction = (lines, { position, age, draftYear }) => {
 export const buildClassProfiles = (players, profilesByName, draftYear) => {
   const out = new Map();
   for (const player of players || []) {
-    const all =
+    const own =
       profilesByName[normName(player.name)] || profilesByName[normNameFuzzy(player.name)] || [];
+    const viaAlias = (player.aliases || []).flatMap((alias) =>
+      (profilesByName[normName(alias)] || []).map((line) => ({ ...line, viaAlias: true }))
+    );
+    const all = [...own, ...viaAlias];
     const selection = selectProspectLines(all, player);
     const summary = summarizeProduction(selection.lines, {
       position: player.position,
-      age: Number(player.age),
+      age: player.age == null || player.age === '' ? null : Number(player.age),
       draftYear,
     });
     out.set(player.id, { ...summary, confidence: selection.confidence, ambiguousSeasons: selection.ambiguousSeasons });
