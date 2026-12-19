@@ -10,7 +10,7 @@ const recLine = (season, team, rec, yds, td, derived = {}) => ({
   season, team, name: 'chris johnson',
   passing: null, rushing: null,
   receiving: { rec, yds, td },
-  derived: { recDominator: null, yptpa: null, ...derived },
+  derived: { recDominator: null, yptpa: null, teamPlays: 900, ...derived },
 });
 
 describe('normTeam', () => {
@@ -96,8 +96,8 @@ describe('summarizeProduction', () => {
 
   it('ignores tiny-sample quarterback seasons for peak efficiency', () => {
     const qb = [
-      { season: 2024, team: 'State', passing: { att: 12 }, derived: { ypa: 14.0 } },
-      { season: 2025, team: 'State', passing: { att: 400 }, derived: { ypa: 8.0 } },
+      { season: 2024, team: 'State', passing: { att: 12 }, derived: { ypa: 14.0, teamPlays: 900 } },
+      { season: 2025, team: 'State', passing: { att: 400 }, derived: { ypa: 8.0, teamPlays: 900 } },
     ];
     const s = summarizeProduction(qb, { position: 'QB', age: 22, draftYear: 2026 });
     expect(s.peakHeadline).toEqual({ value: 8.0, season: 2025 });
@@ -137,7 +137,7 @@ describe('incomplete seasons', () => {
       { season: 2024, team: 'State', receiving: { rec: 60, yds: 900, td: 8 }, derived: {}, incomplete: true },
       {
         season: 2025, team: 'State', receiving: { rec: 80, yds: 1200, td: 12 },
-        derived: { recDominator: 0.35, yptpa: 2.4 },
+        derived: { recDominator: 0.35, yptpa: 2.4, teamPlays: 900 },
       },
     ];
     const s = summarizeProduction(lines, { position: 'WR', age: 21, draftYear: 2026 });
@@ -177,5 +177,18 @@ describe('earlier names (aliases)', () => {
     const profile = buildClassProfiles(players, byName, 2027).get(1);
     expect(profile.breakout.age).toBeNull();
     expect(profile.seasons[0].age).toBeNull();
+  });
+});
+
+describe('partly covered seasons', () => {
+  it('are left out of breakout and peaks when the team has too few plays on record', () => {
+    const lines = [
+      recLine(2025, 'Small College', 20, 400, 5, { recDominator: 0.6, yptpa: 5.0, teamPlays: 140 }),
+      recLine(2026, 'Small College', 60, 900, 8, { recDominator: 0.3, yptpa: 2.2, teamPlays: 850 }),
+    ];
+    const s = summarizeProduction(lines, { position: 'WR', age: 22, draftYear: 2027 });
+    expect(s.hasPartialCoverage).toBe(true);
+    expect(s.peakHeadline).toEqual({ value: 2.2, season: 2026 });
+    expect(s.breakout.season).toBe(2026);
   });
 });

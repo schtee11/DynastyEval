@@ -228,6 +228,10 @@ const deriveSeason = (row, team) => {
     scrimYds,
     scrimTD,
     scrimYdsPerTeamPlay: rate(scrimYds, teamPlays),
+    // Team offensive plays behind these shares. A very low number means the
+    // source only has a few of the team's games (typical for lower-division
+    // schools), so the shares are not comparable.
+    teamPlays,
     totalDominator: avg(totalYdsShare, totalTdShare),
   };
 

@@ -10,6 +10,9 @@ const { teamKey } = require('./teamNames');
 
 const BREAKOUT_THRESHOLDS = { WR: 0.2, TE: 0.15, RB: 0.15 };
 const MIN_QB_ATTEMPTS = 50;
+// Below this many team plays the season is only partly covered by the stats
+// source (lower-division schools), which inflates every share.
+const MIN_TEAM_PLAYS = 400;
 
 const isRelevantLine = (line, position) => {
   switch (position) {
@@ -61,7 +64,9 @@ const dominatorKey = (position) =>
   position === 'RB' ? 'totalDominator' : position === 'QB' ? null : 'recDominator';
 
 const qualifies = (line, position) =>
-  !line.incomplete && (position !== 'QB' || (line.passing?.att || 0) >= MIN_QB_ATTEMPTS);
+  !line.incomplete &&
+  (line.derived?.teamPlays ?? 0) >= MIN_TEAM_PLAYS &&
+  (position !== 'QB' || (line.passing?.att || 0) >= MIN_QB_ATTEMPTS);
 
 /**
  * Breakout (first season over the position's dominator threshold) and peak
@@ -98,4 +103,4 @@ const summarize = (lines, { position, age, draftYear }) => {
   };
 };
 
-module.exports = { selectLines, summarize, BREAKOUT_THRESHOLDS };
+module.exports = { selectLines, summarize, BREAKOUT_THRESHOLDS, MIN_TEAM_PLAYS };

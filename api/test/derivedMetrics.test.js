@@ -85,6 +85,7 @@ test('running back shares, scrimmage yards per team play and total dominator', (
   assert.equal(rb.derived.rushTdShare, 0.6); // 12 / 20
   assert.equal(rb.derived.scrimYds, 1600);
   assert.equal(rb.derived.scrimYdsPerTeamPlay, 1.78); // 1600 / 900
+  assert.equal(rb.derived.teamPlays, 900);
   assert.equal(rb.derived.recYdsShare, 0.1); // 400 / 4000
   // (1600 / 6000 = .267) and (15 / 50 = .3) averaged
   assert.equal(rb.derived.totalDominator, 0.283);

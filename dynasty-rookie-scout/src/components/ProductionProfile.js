@@ -368,6 +368,8 @@ const ProductionProfile = ({ player, allPlayers }) => {
               ` * Season at a different school than ${player.college}; matched by name, so confirm it is the same player.`}
             {profile.confidence === 'low' &&
               ` No season matched ${player.college}, so these lines may belong to a different player with the same name.`}
+            {profile.hasPartialCoverage &&
+              ' Some seasons cover only a few of the team\'s games (common for lower-division schools), so they are shown but left out of breakout, peak and historical comparisons.'}
             {profile.hasIncompleteSeason &&
               ' † Some stats for this season could not be loaded, so its totals are partial and its shares are hidden. Reopen this page in a minute to retry.'}
                         {profile.ambiguousSeasons.length > 0 &&

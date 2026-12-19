@@ -11,7 +11,7 @@ const { seasonOutcomes, finishAt, buildDraftees } = require('../scripts/buildHis
 const line = (season, team, name, rec, derived, extra = {}) => ({
   season, team, name,
   passing: null, rushing: null, receiving: { rec, yds: rec * 12, td: 3 },
-  derived, ...extra,
+  derived: { teamPlays: 900, ...derived }, ...extra,
 });
 
 test('school names from different sources reduce to the same key', () => {
@@ -105,4 +105,14 @@ test('NFL finish is ranked at the drafted position, and hits use the right cutof
   assert.equal(out[2].bestFinish, null);
   assert.equal(out[2].age, null);
   assert.equal(out[2].hit, false);
+});
+
+test('seasons with too few team plays on record are ignored', () => {
+  const lines = [
+    line(2015, 'Fordham', 'x', 30, { recDominator: 0.65, yptpa: 4.3, teamPlays: 150 }),
+    line(2016, 'Fordham', 'x', 30, { recDominator: 0.25, yptpa: 1.9, teamPlays: 820 }),
+  ];
+  const s = summarize(lines, { position: 'WR', age: 22, draftYear: 2017 });
+  assert.equal(s.peakHeadline, 1.9);
+  assert.equal(s.breakoutSeason, 2016);
 });

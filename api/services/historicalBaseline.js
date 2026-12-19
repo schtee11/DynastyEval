@@ -7,7 +7,7 @@ const { norm, normFuzzy } = require('./derivedMetrics');
 const { selectLines, summarize } = require('./productionSummary');
 const { fetchSeasonLines } = require('./cfbdProxy');
 
-const CACHE_KEY = `baseline_v1_${history.classes.join('_')}_${history.generated}`;
+const CACHE_KEY = `baseline_v2_${history.classes.join('_')}_${history.generated}`;
 const CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
 // College seasons that can belong to these draft classes.

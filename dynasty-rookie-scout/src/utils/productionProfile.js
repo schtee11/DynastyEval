@@ -43,6 +43,9 @@ export const normTeam = (t) => {
 export const BREAKOUT_THRESHOLDS = { WR: 0.2, TE: 0.15, RB: 0.15 };
 
 const MIN_QB_ATTEMPTS = 50;
+// Below this many team plays the season is only partly covered by the stats
+// source (lower-division schools), which inflates every share.
+export const MIN_TEAM_PLAYS = 400;
 
 // Does this line contain the kind of production the position produces?
 // Filters out a same-named player at another position.
@@ -123,8 +126,12 @@ export const dominatorKey = (position) =>
 
 // Seasons the server could not load in full have no derived metrics and
 // must not count toward breakout or peak values.
+const partialCoverage = (line) => (line.derived?.teamPlays ?? 0) < MIN_TEAM_PLAYS;
+
 const qualifies = (line, position) =>
-  !line.incomplete && (position !== 'QB' || (line.passing?.att || 0) >= MIN_QB_ATTEMPTS);
+  !line.incomplete &&
+  !partialCoverage(line) &&
+  (position !== 'QB' || (line.passing?.att || 0) >= MIN_QB_ATTEMPTS);
 
 /**
  * Summarize a prospect's selected lines.
@@ -170,6 +177,7 @@ export const summarizeProduction = (lines, { position, age, draftYear }) => {
     peakDominator,
     seasons: lines.map((l) => ({ ...l, derived: l.derived || {}, age: seasonAge(l.season) })),
     hasIncompleteSeason: lines.some((l) => l.incomplete),
+    hasPartialCoverage: lines.some((l) => !l.incomplete && partialCoverage(l)),
   };
 };
 
